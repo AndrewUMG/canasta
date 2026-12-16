@@ -3,29 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#14532d">
+  <meta name="theme-color" content="#f6f4ec">
   <meta name="description" content="Arma tu lista del súper en segundos, compártela y compara precios. Hecha para Guatemala.">
   <title>Canasta · Tu súper, en orden</title>
   <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="top">
-    <div class="marca">
-      <img src="icono.svg" alt="" width="36" height="36">
-      <div><strong>Canasta</strong><span>Tu súper, en orden</span></div>
+  <div class="app">
+    <header class="top">
+      <div><p id="kicker"></p><h1 id="titulo"></h1></div>
+      <button type="button" id="compartir" data-accion="compartir" aria-label="Compartir lista" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+      </button>
+    </header>
+
+    <main id="vista"></main>
+
+    <div class="barra" id="barra" hidden>
+      <button type="button" data-tab="lista"><span id="cuenta"></span><span>Ver lista →</span></button>
     </div>
-    <button class="lista-actual" id="lista-actual" type="button" aria-label="Cambiar de lista"></button>
-  </header>
 
-  <main id="vista"></main>
-
-  <nav class="tabs" aria-label="Secciones">
-    <button type="button" data-tab="productos"><i>🛒</i>Productos</button>
-    <button type="button" data-tab="lista"><i>📝</i>Mi lista<b id="contador"></b></button>
-    <button type="button" data-tab="precios"><i>💰</i>Precios</button>
-    <button type="button" data-tab="listas"><i>🗂️</i>Mis listas</button>
-  </nav>
+    <nav class="tabs" aria-label="Secciones">
+      <button type="button" data-tab="productos"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i>Agregar</button>
+      <button type="button" data-tab="lista"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></i>Mi lista</button>
+      <button type="button" data-tab="listas"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2-2h4l2 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg></i>Mis listas</button>
+      <button type="button" data-tab="precios"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></i>Precios</button>
+    </nav>
+  </div>
 
   <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
   <dialog id="dialogo"></dialog>
