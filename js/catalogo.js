@@ -1,0 +1,26 @@
+// Productos típicos en Guatemala. Formato: "Nombre|unidad", separados por ";".
+const UNIDADES = ["unidad", "lb", "oz", "kg", "g", "litro", "ml", "galón", "paquete", "caja",
+  "bolsa", "lata", "botella", "frasco", "sobre", "manojo", "docena", "cartón", "rollo"];
+
+const CATALOGO = [
+  ["Verduras", "🥬", "Tomate|lb;Miltomate|lb;Cebolla|lb;Cebollín|manojo;Ajo|unidad;Chile pimiento|unidad;Chile jalapeño|unidad;Chile guaque|oz;Chile pasa|oz;Chiltepe|oz;Papa|lb;Zanahoria|lb;Güisquil|unidad;Güicoy|unidad;Güicoyito|unidad;Ejote|lb;Arveja china|lb;Elote|unidad;Yuca|lb;Camote|lb;Remolacha|manojo;Rábano|manojo;Pepino|unidad;Lechuga|unidad;Repollo|unidad;Brócoli|unidad;Coliflor|unidad;Apio|manojo;Cilantro|manojo;Perejil|manojo;Hierbabuena|manojo;Espinaca|manojo;Acelga|manojo;Chipilín|manojo;Hierbamora (macuy)|manojo;Loroco|oz;Berro|manojo;Champiñones|bolsa;Jengibre|oz"],
+  ["Frutas", "🍎", "Banano|docena;Plátano|unidad;Manzana|unidad;Naranja|unidad;Limón|unidad;Mandarina|unidad;Toronja|unidad;Piña|unidad;Papaya|unidad;Sandía|unidad;Melón|unidad;Mango|unidad;Aguacate|unidad;Fresa|lb;Mora|lb;Uva|lb;Pera|unidad;Durazno|unidad;Guayaba|lb;Maracuyá|unidad;Jocote|lb;Nance|lb;Zapote|unidad;Coco|unidad;Tamarindo|lb;Rosa de jamaica|oz"],
+  ["Carnes y pescado", "🥩", "Pollo entero|lb;Pechuga de pollo|lb;Muslos de pollo|lb;Alitas de pollo|lb;Menudos de pollo|lb;Carne molida|lb;Bistec de res|lb;Carne para guisar|lb;Costilla de res|lb;Puyazo|lb;Viuda de res|lb;Hígado de res|lb;Lomo de cerdo|lb;Costilla de cerdo|lb;Chuleta de cerdo|lb;Chicharrón|lb;Filete de pescado|lb;Mojarra|unidad;Camarones|lb;Pescado seco|lb"],
+  ["Embutidos", "🌭", "Jamón|lb;Salchicha|paquete;Longaniza|lb;Chorizo colorado|lb;Chorizo negro|lb;Tocino|paquete;Mortadela|lb;Salami|paquete"],
+  ["Lácteos y huevos", "🥛", "Leche entera|litro;Leche deslactosada|litro;Leche en polvo|bolsa;Huevos|cartón;Crema|bolsa;Queso fresco|lb;Queso duro|lb;Queso mozzarella|lb;Queso crema|paquete;Queso amarillo|paquete;Requesón|lb;Mantequilla|paquete;Margarina|paquete;Yogur|unidad;Leche condensada|lata;Leche evaporada|lata;Crema para batir|caja"],
+  ["Granos y despensa", "🌾", "Arroz|lb;Frijol negro|lb;Frijoles volteados|bolsa;Lentejas|lb;Garbanzos|lb;Maíz|lb;Harina de maíz|bolsa;Harina de trigo|lb;Azúcar|lb;Sal|bolsa;Aceite vegetal|botella;Aceite de oliva|botella;Manteca|lb;Vinagre|botella;Espagueti|paquete;Coditos|paquete;Fideos|paquete;Sopa instantánea|unidad;Sopa de sobre|sobre;Avena|bolsa;Mosh|bolsa;Incaparina|bolsa;Protemás|bolsa;Cereal|caja;Granola|bolsa;Atún|lata;Sardinas|lata;Maíz dulce|lata;Vegetales mixtos|lata;Miel|frasco;Jalea|frasco;Mantequilla de maní|frasco;Polvo para hornear|sobre;Maicena|caja;Gelatina|sobre"],
+  ["Salsas y condimentos", "🧂", "Salsa de tomate|bolsa;Pasta de tomate|sobre;Kétchup|botella;Mayonesa|frasco;Mostaza|frasco;Salsa picante|botella;Salsa inglesa|botella;Salsa soya|botella;Consomé de pollo|sobre;Cubitos de caldo|caja;Pimienta|sobre;Comino|sobre;Orégano|sobre;Laurel|sobre;Tomillo|sobre;Canela|oz;Achiote|sobre;Pepitoria|oz;Ajonjolí|oz;Recado para pepián|sobre;Chile cobanero|oz;Vainilla|botella"],
+  ["Panadería y tortillas", "🍞", "Pan francés|unidad;Pirujo|unidad;Pan dulce|unidad;Champurradas|unidad;Pan de sándwich|bolsa;Pan integral|bolsa;Pan para hamburguesa|paquete;Pan para hot dog|paquete;Tortillas de maíz|docena;Tortillas de harina|paquete;Tostadas|paquete;Pastel|unidad"],
+  ["Bebidas", "🧃", "Agua pura|galón;Garrafón de agua|unidad;Café molido|lb;Café instantáneo|frasco;Té|caja;Chocolate de tablilla|paquete;Cacao en polvo|bolsa;Jugo|litro;Néctar en lata|lata;Gaseosa|litro;Bebida en polvo|sobre;Bebida hidratante|botella;Cerveza|unidad;Vino|botella;Hielo|bolsa"],
+  ["Snacks y dulces", "🍪", "Galletas saladas|paquete;Galletas dulces|paquete;Papalinas|bolsa;Nachos|bolsa;Poporopos|bolsa;Manías|bolsa;Semillas mixtas|bolsa;Chocolates|unidad;Dulces|bolsa;Helado|litro"],
+  ["Congelados", "🧊", "Nuggets de pollo|bolsa;Papas fritas congeladas|bolsa;Tortas de carne|paquete;Verduras congeladas|bolsa;Fruta congelada|bolsa;Pizza congelada|unidad"],
+  ["Limpieza", "🧽", "Jabón para ropa|bolsa;Detergente líquido|botella;Suavizante|botella;Cloro|galón;Desinfectante|galón;Lavaplatos|unidad;Esponjas|paquete;Paste de alambre|unidad;Limpiavidrios|botella;Bolsas para basura|paquete;Escoba|unidad;Trapeador|unidad;Toallas de limpieza|paquete;Insecticida|botella;Fósforos|caja;Candelas|paquete;Papel aluminio|rollo;Film plástico|rollo;Servilletas|paquete;Papel toalla|rollo"],
+  ["Cuidado personal", "🧴", "Papel higiénico|paquete;Jabón de baño|unidad;Shampoo|botella;Acondicionador|botella;Pasta dental|unidad;Cepillo dental|unidad;Enjuague bucal|botella;Desodorante|unidad;Toallas sanitarias|paquete;Rasuradoras|paquete;Crema corporal|botella;Protector solar|botella;Alcohol en gel|botella;Algodón|bolsa;Curitas|caja"],
+  ["Bebé", "🍼", "Pañales|paquete;Toallitas húmedas|paquete;Fórmula infantil|lata;Compota|unidad;Crema para pañal|unidad;Shampoo de bebé|botella"],
+  ["Mascotas", "🐾", "Concentrado para perro|lb;Concentrado para gato|lb;Alimento húmedo para mascota|lata;Arena para gato|bolsa"],
+  ["Otros", "📦", ""],
+].map(([nombre, emoji, productos]) => ({
+  nombre,
+  emoji,
+  productos: productos ? productos.split(";").map((p) => p.split("|")) : [],
+}));
